@@ -1,0 +1,82 @@
+# =============================================================================
+#  HVAC Controls Documentation - MkDocs configuration file
+#  This ONE file controls your whole site: its name, colors, menu, and features.
+#  You edit it in Notepad/VS Code. Lines starting with "#" are comments (ignored).
+# =============================================================================
+
+site_name: HVAC Control Logic Documentation
+site_description: Engineer-friendly documentation for the Caterpillar HVAC Simulink control library.
+site_author: Cab Engineering Group
+
+# ---- THEME: this is what makes the site look modern (Material for MkDocs) ----
+theme:
+  name: material
+  palette:
+    # Light mode
+    - scheme: default
+      primary: yellow          # Caterpillar-ish yellow accent
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    # Dark mode
+    - scheme: slate
+      primary: yellow
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant     # fast page loads
+    - navigation.tracking
+    - navigation.sections    # groups pages in the left menu
+    - navigation.top         # "back to top" button
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy      # copy button on code blocks
+    - toc.integrate          # page outline on the left
+  icon:
+    logo: material/fan        # little fan icon in the header
+
+# ---- The left-hand navigation menu. Add a line here for every new page. ----
+nav:
+  - Home: index.md
+  - How to use this site: how-to-read.md
+  - Control Logic:
+    - Overview: logic/index.md
+    - Condenser Fan Control: logic/condenser-fan-control.md
+    - Electric Resistive Heater Control: logic/electric-resistive-heater-control.md
+    - Auto Temperature Control (ATC): logic/auto-temperature-control.md
+    - Cab Blower Control: logic/cab-blower-control.md
+    - Cab Air Quality: logic/cab-air-quality.md
+    - Cab Waste Heat Control: logic/cab-waste-heat-control.md
+    - Compressor Control: logic/compressor-control.md
+    - Operator Controls: logic/operator-controls.md
+  - Page Template (copy me): _templates/logic-page-template.md
+  - Glossary: glossary.md
+
+# ---- Extras that make diagrams, tables, notes, and math work ----
+markdown_extensions:
+  - admonition               # the colored "Note / Warning" boxes
+  - pymdownx.details
+  - pymdownx.superfences:     # lets you draw Mermaid diagrams
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+
+extra_css:
+  - stylesheets/extra.css
+
+# ---- The search box (built in, no setup needed) ----
+plugins:
+  - search

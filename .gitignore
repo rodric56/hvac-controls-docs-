@@ -1,0 +1,7 @@
+# Files GitHub should ignore. You don't need to touch this.
+site/
+.venv/
+venv/
+__pycache__/
+.DS_Store
+*.pyc

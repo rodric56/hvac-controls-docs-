@@ -1,0 +1,4 @@
+# These are the two "ingredients" the site needs to build.
+# You don't need to understand them - the automation installs them for you.
+mkdocs-material
+pymdown-extensions

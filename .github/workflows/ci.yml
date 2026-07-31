@@ -1,0 +1,46 @@
+# =============================================================================
+#  AUTO-PUBLISH ROBOT
+#  You never run this. GitHub runs it automatically every time you save a change.
+#  It rebuilds the website and publishes it. This is the "magic" that turns your
+#  Markdown files into a live site with zero effort on your part.
+# =============================================================================
+name: Build and publish HVAC docs
+
+on:
+  push:
+    branches:
+      - main        # whenever anything is saved to the "main" copy, rebuild
+  workflow_dispatch:  # also lets you trigger it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure Git Credentials
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+
+      - name: Cache build files (makes it faster)
+        run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
+      - uses: actions/cache@v4
+        with:
+          key: mkdocs-material-${{ env.cache_id }}
+          path: ~/.cache
+          restore-keys: |
+            mkdocs-material-
+
+      - name: Install the ingredients
+        run: pip install -r requirements.txt
+
+      - name: Build and publish the site
+        run: mkdocs gh-deploy --force
