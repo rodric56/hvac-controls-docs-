@@ -1,0 +1,18 @@
+/* Small visual tweaks. Optional - safe to ignore or change. */
+
+/* Caterpillar-style yellow header */
+:root {
+  --md-primary-fg-color: #FFCD11;
+  --md-primary-fg-color--light: #FFDA5C;
+  --md-primary-fg-color--dark: #E6B800;
+}
+
+/* Make the header text readable on yellow */
+.md-header {
+  color: #1a1a1a;
+}
+
+/* Nicely styled key/parameter tables */
+.md-typeset table:not([class]) th {
+  background-color: #FFF3C4;
+}
